@@ -45,6 +45,13 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px 28px;margin-top:28px;font-size:15px}
 .facts h3{font-size:16px;margin:0 0 4px;font-weight:800}
 .facts p{margin:0;color:var(--mute)}
+.streets{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.streets h3{font-size:18px;margin:0 0 8px;font-weight:800}
+.streets ul{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:8px 28px}
+.streets li{font-size:15px;color:var(--mute);border-left:3px solid var(--fa);padding-left:10px}
+.streets li b{display:block;color:var(--ink)}
+.streets p{font-size:15px;color:var(--mute);margin:0;max-width:80ch}
+.streets a{color:inherit}
 .note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:28px}
 .note a{color:inherit}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:480px}}
@@ -70,6 +77,18 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
     <div><h3>Zuerst die Innenstadt</h3><p>Ausgehend vom Gewerbegebiet D12 am Messegelände wird das Netz bis 2030 in die Innenstadt geführt; die bestehenden Netze in der Südstadt, im Quartier Vauban und im Wohnpark Am Ebenberg wachsen mit. Leitungen liegen derzeit unter anderem in Reiterstraße, Moltkestraße, Wolfsweg, Marienring und Mozartstraße.</p></div>
     <div><h3>Bis 2045 fast die ganze Kernstadt</h3><p>Danach folgen schrittweise Gebiete mit hoher, später mit geringerer Wärmedichte. Laut Wärmeplan ist der Ausbau bis 2045 nur in der Kernstadt, Queichheim und Mörlheim vorgesehen.</p></div>
     <div><h3>Stadtdörfer vorerst dezentral</h3><p>Die übrigen Ortsteile heizen zunächst selbst, etwa mit Wärmepumpen. In Dammheim und Nußdorf wird geprüft, ob die alten Erdölfelder eine örtliche Insellösung tragen; Fernwärme dort kommt frühestens nach 2045 in Betracht.</p></div>
+  </div>
+  <div class="streets">
+    <h3>Straßen, in denen gerade Fernwärme verlegt wird</h3>
+    <ul>
+      <li><b>Wolfsweg</b> Hauptleitung für die Innenstadt, dazu Strom, Wasser und Glasfaser; vorerst bis Jahresende 2026</li>
+      <li><b>Cornichonstraße</b> Kreuzung zum Wolfsweg, bis etwa Mitte Dezember 2026 für Durchgangsverkehr gesperrt</li>
+      <li><b>Mozartstraße</b> erster Abschnitt Beethovenstraße bis Guldengewann, weitere Abschnitte folgen</li>
+      <li><b>Reiterstraße</b></li>
+      <li><b>Moltkestraße</b></li>
+      <li><b>Marienring</b></li>
+    </ul>
+    <p>Welche Straßen in den nächsten vier Jahren folgen, zeigt nur die interaktive Ausbaukarte der Stadt im <a href="https://landau.klimaschutzportal.rlp.de/portal/startseite/waerme/fernwaermeausbau">Klimaschutzportal</a>. Neue Leitungen sollen ab dem Winter 2027/28 Wärme liefern.</p>
   </div>
   <p class="note">So gerechnet: Zensus 2011 ergab 20.716 Haushalte bei 43.361 Einwohnern (≈ 2,09 Personen je Haushalt). Auf 48.280 Einwohner hochgerechnet sind das ≈ 23.100 Haushalte, verteilt nach dem Einwohneranteil jedes Bezirks (Stand 31.12.2024). Die Fernwärme-Zuordnung ist je Bezirk vereinfacht: Auch in Bezirken mit Netz wird nicht jede Straße gleichzeitig angeschlossen; welche Straßen wann folgen, zeigt die Ausbaukarte der Stadt im GeoPortal. Quellen: <a href="https://maps.landau.de/statistik/dokumente/Statistik_Bevoelkerung_2024-25.pdf">Landauer Statistik Bevölkerung 2024/25</a>, <a href="https://www.statistik.rlp.de/fileadmin/dokumente/zensus/downloads/bev/pdf/073130000000_Landau_in_der_Pfalz_Stadt_Bev.pdf">Zensus 2011</a>, <a href="https://static.werdenktwas.de/domain/217/fs/KWP_Zielszenario_Beschreibung.pdf">Kommunale Wärmeplanung Landau, Zielszenario</a>, <a href="https://www.wochenblatt-reporter.de/landau/c-lokales/fernwaerme-in-landau-neue-online-karte-zeigt-ausbauplaene-fuer-vier-jahre_a834713">Wochenblatt: Online-Karte zum Fernwärmeausbau</a>.</p>
 </div></section>
