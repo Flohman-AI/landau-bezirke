@@ -52,6 +52,16 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
 .streets li b{display:block;color:var(--ink)}
 .streets p{font-size:15px;color:var(--mute);margin:0;max-width:80ch}
 .streets a{color:inherit}
+.sp{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px clamp(16px,3vw,28px)}
+.sp-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.sp h2{font-size:clamp(20px,2.4vw,26px);margin:0;font-weight:800;letter-spacing:-.01em}
+.sp input{font:16px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:min(100%,20em)}
+.sp input:focus-visible{outline:2px solid var(--fa);outline-offset:1px}
+.sp .hint{color:var(--mute);font-size:14px;margin:0 0 12px;max-width:80ch}
+.sp ul{list-style:none;margin:0;padding:0;columns:4 13em;column-gap:28px;font-size:15px}
+.sp li{break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line)}
+.sp li small{color:var(--mute);font-size:13px;margin-left:6px}
+.sp li.fw::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fa);margin-right:7px;vertical-align:1px}
 .note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:28px}
 .note a{color:inherit}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:480px}}
@@ -73,6 +83,11 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
     </div>
     <div class="list" id="list"></div>
   </div>
+  <section class="sp" id="sp" aria-live="polite">
+    <div class="sp-head"><h2 id="sp-h">Straßen nach Bezirk</h2><input id="q" type="search" placeholder="Straße suchen …" aria-label="Straße suchen" autocomplete="off"></div>
+    <p class="hint" id="sp-hint"></p>
+    <ul id="sp-list"></ul>
+  </section>
   <div class="facts">
     <div><h3>Zuerst die Innenstadt</h3><p>Ausgehend vom Gewerbegebiet D12 am Messegelände wird das Netz bis 2030 in die Innenstadt geführt; die bestehenden Netze in der Südstadt, im Quartier Vauban und im Wohnpark Am Ebenberg wachsen mit. Leitungen liegen derzeit unter anderem in Reiterstraße, Moltkestraße, Wolfsweg, Marienring und Mozartstraße.</p></div>
     <div><h3>Bis 2045 fast die ganze Kernstadt</h3><p>Danach folgen schrittweise Gebiete mit hoher, später mit geringerer Wärmedichte. Laut Wärmeplan ist der Ausbau bis 2045 nur in der Kernstadt, Queichheim und Mörlheim vorgesehen.</p></div>
@@ -90,7 +105,7 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
     </ul>
     <p>Welche Straßen in den nächsten vier Jahren folgen, zeigt nur die interaktive Ausbaukarte der Stadt im <a href="https://landau.klimaschutzportal.rlp.de/portal/startseite/waerme/fernwaermeausbau">Klimaschutzportal</a>. Neue Leitungen sollen ab dem Winter 2027/28 Wärme liefern.</p>
   </div>
-  <p class="note">So gerechnet: Zensus 2011 ergab 20.716 Haushalte bei 43.361 Einwohnern (≈ 2,09 Personen je Haushalt). Auf 48.280 Einwohner hochgerechnet sind das ≈ 23.100 Haushalte, verteilt nach dem Einwohneranteil jedes Bezirks (Stand 31.12.2024). Die Fernwärme-Zuordnung ist je Bezirk vereinfacht: Auch in Bezirken mit Netz wird nicht jede Straße gleichzeitig angeschlossen; welche Straßen wann folgen, zeigt die Ausbaukarte der Stadt im GeoPortal. Quellen: <a href="https://maps.landau.de/statistik/dokumente/Statistik_Bevoelkerung_2024-25.pdf">Landauer Statistik Bevölkerung 2024/25</a>, <a href="https://www.statistik.rlp.de/fileadmin/dokumente/zensus/downloads/bev/pdf/073130000000_Landau_in_der_Pfalz_Stadt_Bev.pdf">Zensus 2011</a>, <a href="https://static.werdenktwas.de/domain/217/fs/KWP_Zielszenario_Beschreibung.pdf">Kommunale Wärmeplanung Landau, Zielszenario</a>, <a href="https://www.wochenblatt-reporter.de/landau/c-lokales/fernwaerme-in-landau-neue-online-karte-zeigt-ausbauplaene-fuer-vier-jahre_a834713">Wochenblatt: Online-Karte zum Fernwärmeausbau</a>.</p>
+  <p class="note">So gerechnet: Zensus 2011 ergab 20.716 Haushalte bei 43.361 Einwohnern (≈ 2,09 Personen je Haushalt). Auf 48.280 Einwohner hochgerechnet sind das ≈ 23.100 Haushalte, verteilt nach dem Einwohneranteil jedes Bezirks (Stand 31.12.2024). Die Fernwärme-Zuordnung ist je Bezirk vereinfacht: Auch in Bezirken mit Netz wird nicht jede Straße gleichzeitig angeschlossen; welche Straßen wann folgen, zeigt die Ausbaukarte der Stadt im GeoPortal. Quellen: <a href="https://maps.landau.de/statistik/dokumente/Statistik_Bevoelkerung_2024-25.pdf">Landauer Statistik Bevölkerung 2024/25</a>, <a href="https://maps.landau.de/statistik/dokumente/Statistik_Strassenverzeichnis_2024-25.pdf">Straßenverzeichnis der Stadt Landau, Stand Februar 2025</a>, <a href="https://www.statistik.rlp.de/fileadmin/dokumente/zensus/downloads/bev/pdf/073130000000_Landau_in_der_Pfalz_Stadt_Bev.pdf">Zensus 2011</a>, <a href="https://static.werdenktwas.de/domain/217/fs/KWP_Zielszenario_Beschreibung.pdf">Kommunale Wärmeplanung Landau, Zielszenario</a>, <a href="https://www.wochenblatt-reporter.de/landau/c-lokales/fernwaerme-in-landau-neue-online-karte-zeigt-ausbauplaene-fuer-vier-jahre_a834713">Wochenblatt: Online-Karte zum Fernwärmeausbau</a>.</p>
 </div></section>
 
 <script>
@@ -149,7 +164,47 @@ function render(){
   fig.classList.toggle('dim',!!sel);
   draw();
 }
-function highlight(n){sel=(sel===n)?null:n;render()}
+// Straßenverzeichnis der Stadt Landau, Stand Februar 2025, nach Ortsbezirk
+const S={
+'Arzheim':'Am Bittenweg|Am Schulhof|An den Kalköfen|Arbotstraße|Arzheimer Hauptstraße|Bischof-Hugo-Straße|Bischof-von-Weis-Straße|Engelsgasse|Erzabt-Josef-Koch-Straße|Förlenbergstraße|Friedhofweg|Hessengasse|Hohenbergstraße|Im Frankenfeld|Im Niederfeld|Im Schallschen Garten|Jendersgasse|Kalmitstraße|Kapellenstraße|Nauweg|Prinz-Eugen-Straße|Rohrgasse|Rummelsberg|Rummelsgasse|Schwarzkreuzstraße|St.-Georg-Straße|Staubgasse|Zum Altengarten',
+'Dammheim':'Adlerstraße|Alte Bahnhofstraße|Am Sandgraben|Amselweg|Bornheimer Straße|Buchfinkenstraße|Dorfstraße|Falkenstraße|Friedrich-Kreutz-Ring|Habichtstraße|Himmelmannring|Im Wolfangel|Lerchenstraße|Meisenstraße|Schmiedstraße|Schulstraße|Schwalbenweg|Speyerer Straße',
+'Godramstein':'Adolf-Kessler-Straße|Ahlmühlstraße|Am Bahnhof|Am Geilergarten|Am Hirschweg|Am Rauhberg|Am Schlössel|An den Ostergärten|An der Kiesgrube|An der Lehmgrube|An der Watzengasse|Bahnhofstraße|Böchinger Straße|Bornergasse|Burgunderstraße|Dagobertsweg|Elisabethenstraße|Frankenweg|Frankweilerstraße|Gleisweilerweg|Godramsteiner Hauptstraße|Haingeraideweg|Hermann-Jürgens-Straße|In der Plöck|Johanna-Finkler-Ring|Kaiserwiesenweg|Kapellenweg|Kellereigasse|Kernerstraße|Kirchgasse|Krämergasse|Löschweiler Weg|Max-Slevogt-Straße|Müller-Thurgau-Straße|Münzbergweg|Neugasse|Oberer Steinweg|Plöckgasse|Portugieserstraße|Rieslingstraße|Silvanerstraße|Spitalgasse|Steingasse|Sülzlochweg|Traminerstraße|Unterer Steinweg|Wiesengäßchen',
+'Mörlheim':'Am Hölzel|An den Herrenäckern|An den Thoräckern|An der Kirche|Billigheimer Weg|Bornheimer Weg|Georg-Schantz-Straße|Hofgasse|In den Waldstücken|Kaffeegasse|Landkommissärstraße|Mörlheimer Hauptstraße|Obere Weide|Offenbacher Weg|Unteres Rappenfeld|Wachthausgasse|Weidweg',
+'Mörzheim':'Am Frohnacker|Am Großgarten|Am Kreuzstein|Appenhofener Straße|Arzheimer-Tor-Straße|Augartenweg|Brühlstraße|Göcklinger Weg|Gustav-Gulden-Ring|Haufenstraße|Herrenstraße|Heuchelheimer Straße|Im Erbsenfeld|Im Satz|Impflinger Straße|Jakob-Becker-Straße|Johann-Thomas-Schley-Straße|Kapbachstraße|Mörzheimer Hauptstraße|Pfaffenbergstraße|Raiffeisenstraße|Spelzengasse|Unterstraße|Zum Kirchweg',
+'Nußdorf':'Am Dorfbrunnen|Am Frankengarten|Am Heimlichen Eck|Am Kindergarten|Am Sportplatz|Aublickstraße|Bauerngasse|Boschweg|Dammheimer Straße|Gartenstraße|Geißelgasse|Gilletstraße|Herrengasse|Hintergasse|Hubhofstraße|Kaiserberg|Kammertweg|Kirchhohl|Kirchstraße|Kohlwoog|Lindenbergstraße|Litschenbecherstraße|Nußdorfer Heide|Pfarrer-Lehmann-Straße|Rebenblütenweg|Schelmengässel|Viermorgenstraße|Walsheimer Straße|Weidwiesenweg|Weinleseweg',
+'Queichheim':'Albert-Einstein-Straße|Alfred-Nobel-Platz|Alte Hintergasse|Am Geisberg|Am Wäldchen|Am Wiesental|Birnbaumstraße|Breiter Weg|Carl-Bosch-Straße|Drosselweg|Finkenstraße|Gänsegasse|Gartenweg|Gustav-Hertz-Straße|Hans-Stichter-Straße|Hermann-Staudinger-Straße|Herwartgasse|Im Stöbener|Im Storchenring|Im Vogelsang|In den Grabengärten|Johannes-Kopp-Straße|Karl-Ziegler-Straße|Klaus-von-Klitzing-Straße|Kleiner Sand|Kraftgasse|Lise-Meitner-Straße|Maria-Goeppert-Mayer-Straße|Marie-Curie-Straße|Max-Planck-Straße|Max-von-Laue-Straße|Mühlweg|Nikolaus-Moll-Straße|Oberer Breitweg|Oberweg|Otto-Hahn-Straße|Peterstraße|Pfarrgasse|Queichheimer Hauptstraße|Rupprechtstraße|Sandgasse|Schmiedgasse|Schneiderstraße|St.-Elisabethen-Straße|Werner-Heisenberg-Straße|Wilhelm-Wüst-Straße|Woogstraße|Zum Queichanger',
+'Wollmesheim':'Am Neuberg|An der Pferdsbach|Auf der Kuhweide|Birnbachstraße|Bubenhof|Dörstelstraße|Im Höger|Johannes-Hoffmann-Straße|Landauer Straße|Luise-Unger-Straße|Mörzheimer Straße|Pinselstraße|Schäfergasse|Storchengasse|Wollmesheimer Hauptstraße|Zum Mütterle',
+'Kernstadt':'Ahornstraße|Albrecht-Dürer-Straße|Alcide-de-Gasperi-Straße|Almendgasse|Alois-Kraemer-Straße|Am alten Güterbahnhof|Am Birnbach|Am Bürgergraben|Am Flugplatz Ebenberg|Am Goethepark|Am Großmarkt|Am Gutleuthaus|Am Heidenweg|Am Jagdstock|Am Kaiserbrunnen|Am Kronwerk|Am Kugelfang|Am Lohgraben|Am Schänzel|Am Spitalgarten|Am Wernerswingert|An 44|An den Lerchenwiesen|An der Hammerschmiede|An der Kreuzmühle|An der Ziegelhütte|Annweilerstraße|Arzheimer Straße|August-Becker-Weg|August-Croissant-Straße|Augustinergasse|Bachgasse|Badstraße|Barbarossastraße|Batschkastraße|Beethovenstraße|Behringstraße|Berliner Straße|Berwartsteinstraße|Birkenstraße|Bismarckstraße|Blumgasse|Böchinger Weg|Bodelschwinghstraße|Boelckestraße|Bornbachstraße|Brandenburger Straße|Breslauer Straße|Buchenlandstraße|Bundschuhstraße|Bürgerstraße|Burghofgasse|Charles-de-Gaulle-Straße|Cornichonstraße|Dagobertstraße|Dahlienstraße|Dammühlstraße|Daniel-Knobloch-Straße|Danziger Platz|Dörrenbergstraße|Drachenfelsstraße|Dresdener Straße|Ebernburgstraße|Eckenerstraße|Eichbornstraße|Eichenstraße|Eichreisweg|Emich-von-Leiningen-Straße|Emma-Geenen-Straße|Emma-Maxon-Straße|Erlenbachstraße|Ernst-Gerhard-Weg|Eutzinger Straße|Eythstraße|Falkenburgstraße|Fanny-Becht-Straße|Fassendeichstraße|Ferdinand-Koch-Straße|Feuerbachstraße|Fichtenstraße|Fleckensteinstraße|Flemlinger Weg|Fortstraße|Frankfurter Straße|Frankweilerweg|Franz-Schubert-Straße|Franz-von-Sickingen-Straße|Friedrich-Ebert-Straße|Friesenstraße|Fritz-Siegel-Straße|Fuchsienstraße|Fugger-Glött-Straße|Gabelsbergerstraße|Geisbachstraße|Georg-Friedrich-Dentzel-Straße|Georg-Reiß-Straße|Gerberstraße|Glacisstraße|Godramsteiner Straße|Grobsbachstraße|Guldengewann|Gymnasiumstraße|Haardtstraße|Hagenauer Straße|Hainbachstraße|Hamburger Straße|Hannah-Arendt-Straße|Hans-Boner-Straße|Hans-Mayer-Weg|Hans-Stempel-Straße|Hardenburgstraße|Hartmannstraße|Haydnstraße|Heegerweg|Heinrich-Diehl-Straße|Heinrich-Heine-Platz|Heinrich-Jakob-Fried-Straße|Heinrich-Kohl-Weg|Heinrich-Strieffler-Weg|Heinrich-Stützel-Straße|Helmbachstraße|Hermann-Sauter-Straße|Herrenbergstraße|Hindenburgstraße|Hirschgasse|Hohenstaufenstraße|Horstring|Horstschanze|Horststraße|Husarengasse|Im Grein|Im Grünen Winkel|Im Justus|Im Löhl|Im Steingebiß|Immelmannstraße|In der Steinbäckerei|Industriestraße|Jahnstraße|Jostweg|Kaiserbachstraße|Kanalweg|Kapitän-Lehmann-Straße|Kapuzinergasse|Karl-Sauer-Straße|Karl-Scharfenberger-Weg|Katharina-Peters-Straße|Kaufhausgasse|Kaysersbergstraße|Kleine Gerbergasse|Kleiner Platz|Klingbachstraße|Klosterbrückchen|Kohl-Larsen-Straße|Kolmarer Straße|Kölner Straße|Königsberger Straße|Königstraße|Konrad-Adenauer-Straße|Konrad-Krez-Straße|Kramstraße|Kronstraße|Kropsburgstraße|Kugelgartenstraße|Landeckstraße|Landwehrstraße|Langstraße|Lazarettgarten|Lazarettstraße|Leipziger Straße|Liebigstraße|Limburgstraße|Lina-Kößler-Straße|Lindelbrunnstraße|Lindenstraße|Linienstraße|Löhlstraße|Lotschstraße|Ludowicistraße|Luise-Harteneck-Straße|Luitpoldstraße|Madenburgstraße|Magdeburger Straße|Mahlastraße|Mainzer Straße|Marianne-Carré-Straße|Marienring|Marktstraße|Martin-Greif-Straße|Martin-Luther-Straße|Mauergasse|Maxburgstraße|Maximilianstraße|Mecklenburger Straße|Meerweibchenstraße|Meisterselstraße|Mengelsgasse|Merowingerstraße|Michel-Bréal-Straße|Modenbachstraße|Moltkestraße|Mönchsgasse|Mozartstraße|Mühlhausenstraße|Mühlstraße|Münchener Straße|Münsterstraße|Neumühlgasse|Neustadter Straße|Nonnengasse|Nordparkstraße|Nordring|Nußbaumgasse|Nußdorfer Weg|Obere Ziegelhütte|Oberehnheimer Straße|Obertorplatz|Oberwiesenstraße|Oskar-von-Miller-Straße|Ostbahnstraße|Ostpreußenstraße|Ostring|Otto-Kießling-Straße|Parkstraße|Pasteurstraße|Paul-Münch-Straße|Paul-von-Denis-Straße|Pestalozzistraße|Pfortengasse|Philosophengarten|Pockensatz|Pommernstraße|Poststraße|Prießnitzweg|Queichstraße|Raimund-Huber-Straße|Ramburgstraße|Rappoltsweilerstraße|Rathausplatz|Ravelinstraße|Reduitstraße|Rehbachstraße|Reiterstraße|Reitschulgasse|Rheinstraße|Richard-Joseph-Straße|Richthofenstraße|Riesengasse|Rietburgstraße|Robert-Koch-Straße|Robert-Schuman-Straße|Rodenweg|Rolf-Müller-Straße|Röntgenstraße|Rosengasse|Rosheimer Straße|Rudolf-von-Habsburg-Straße|Sachsenstraße|Salierstraße|Salzhausgasse|Sauerbruchstraße|Scharfeneckstraße|Schattenmannstraße|Schlachthofstraße|Schlesierstraße|Schlettstadter Straße|Schleusenstraße|Schloßstraße|Schulhof|Schützengasse|Siebenpfeiffer-Allee|Speyerbachstraße|Spitalmühlweg|Stadthausgasse|Stadtmühlgasse|Stadtschreibergasse|Stalbühlweg|Stettiner Straße|Stiftsplatz|Sudetenstraße|Südring|Taubensuhlstraße|Theaterstraße|Thomas-Nast-Straße|Thüringer Straße|Trappengasse|Triangelgasse|Trifelsstraße|Triftweg|Türkheimer Straße|Ulmenstraße|Ulrich-von-Hutten-Straße|Untertorplatz|Viktor-Weiß-Straße|Virchowstraße|Vogesenstraße|Waffenstraße|Wallstraße|Walsheimer Weg|Wasgensteinstraße|Wegelnburgstraße|Weißenburger Straße|Weißquartierstraße|Wellbachstraße|Westbahnstraße|Westpreußenstraße|Westring|Wieslauterstraße|Wilhelm-Schech-Straße|Willy-Brandt-Straße|Wirth-Allee|Wolfsweg|Wollmesheimer Höhe|Wollmesheimer Straße|Xylanderstraße|Zeppelinstraße|Zeughausgasse|Zweibrücker Straße'
+};
+const FWS=new Set(['Wolfsweg','Cornichonstraße','Mozartstraße','Reiterstraße','Moltkestraße','Marienring']);
+const ALL=Object.entries(S).flatMap(([b,s])=>s.split('|').map(n=>({n,b})));
+const spH=document.getElementById('sp-h'),spHint=document.getElementById('sp-hint'),spList=document.getElementById('sp-list'),q=document.getElementById('q');
+const li=(s,showB)=>`<li${FWS.has(s.n)?' class="fw"':''}>${s.n}${showB?`<small>${s.b}</small>`:''}</li>`;
+function renderStreets(){
+  const term=q.value.trim().toLowerCase();
+  if(term){
+    const hits=ALL.filter(s=>s.n.toLowerCase().includes(term));
+    spH.textContent=`${hits.length} ${hits.length===1?'Treffer':'Treffer'} für „${q.value.trim()}“`;
+    spHint.textContent=hits.length?'Hinter jeder Straße steht ihr Ortsteil; „Kernstadt“ heißt: Landau selbst.':'Keine Straße gefunden. Schreibweise prüfen, z. B. „straße“ statt „str.“.';
+    spList.innerHTML=hits.map(s=>li(s,true)).join('');return;
+  }
+  const d=D.find(x=>x.n===sel);
+  if(!d){
+    spH.textContent='Straßen nach Bezirk';
+    spHint.textContent='Tippe auf der Karte oder in der Liste auf einen Bezirk, um seine Straßen zu sehen, oder such oben nach einer Straße. Orange markiert: hier wird gerade Fernwärme verlegt.';
+    spList.innerHTML=ALL.filter(s=>FWS.has(s.n)).map(s=>li(s,true)).join('');return;
+  }
+  const key=d.k?'Kernstadt':d.n,arr=S[key].split('|');
+  spH.textContent=d.k?`${d.n}: Straßen der Kernstadt (${arr.length})`:`Straßen in ${d.n} (${arr.length})`;
+  spHint.textContent=d.k?'Für die zehn Bezirke der Kernstadt veröffentlicht die Stadt keine Straßenzuordnung. Deshalb stehen hier alle Straßen der Kernstadt; mit der Suche oben findest du eine bestimmte schnell. Orange markiert: hier wird gerade Fernwärme verlegt.':'Alle Straßen des Ortsbezirks laut Straßenverzeichnis der Stadt. Die Grenzen des Statistikbezirks können an den Rändern leicht abweichen.';
+  spList.innerHTML=arr.map(n=>li({n,b:key},false)).join('');
+}
+q.addEventListener('input',renderStreets);
+function highlight(n){
+  sel=(sel===n)?null:n;q.value='';render();renderStreets();
+  const sp=document.getElementById('sp');
+  if(sel&&sp.getBoundingClientRect().top>innerHeight*0.85){try{sp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(e){}}
+}
 list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)highlight(r.dataset.n)});
 document.getElementById('t-hh').onclick=()=>{mode='hh';try{history.replaceState(null,'','#haushalte')}catch(e){}render()};
 document.getElementById('t-fw').onclick=()=>{mode='fw';try{history.replaceState(null,'','#fernwaerme')}catch(e){}render()};
@@ -179,6 +234,6 @@ function draw(){
   fig.querySelectorAll('.dot').forEach(g=>g.addEventListener('click',()=>highlight(g.dataset.n)));
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
-render();
+render();renderStreets();
 }
 </script>
