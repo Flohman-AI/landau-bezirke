@@ -3,24 +3,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, sachliche Übersicht für Micha
+/* VOICE work, sachliche Übersicht
    IDEA Stadtplan-Schema wie in einer Lokalzeitung: Bezirke als Punkte an ihrer ungefähren Lage
-   PICTURE schematische Karte der 18 Bezirke, Kreisfläche und Farbe = geschätzte Haushalte
-   COLOUR weißer Grund, Tinte #1a1418, Rangfolge von zartem Rosé bis tiefem Pfälzer Weinrot
+   PICTURE schematische Karte der 18 Bezirke, Kreisfläche = Haushalte, Farbe = Haushalte oder Fernwärme-Stand
+   COLOUR weißer Grund, Tinte #1a1418, Weinrot-Rampe für Haushalte, Glut-Orange-Stufen für Fernwärme
    TYPE Manrope 800 + Manrope
-   LAYOUT Laptop: Karte links (gut 60 %), Rangliste rechts gleich hoch; Handy: Titel, Karte, Liste */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141013);--ink:light-dark(#1a1418,#f3ecef);--mute:light-dark(#6b5f66,#b3a6ad);--line:light-dark(#e6dde1,#3a2f35);--panel:light-dark(#faf6f7,#1d171b);--c0:light-dark(#f6d9df,#4a2230);--c1:light-dark(#7a1f3d,#f08aa8)}
+   LAYOUT Laptop: Karte links, Rangliste rechts gleich hoch; Handy: Titel, Umschalter, Karte, Liste */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141013);--ink:light-dark(#1a1418,#f3ecef);--mute:light-dark(#6b5f66,#b3a6ad);--line:light-dark(#e6dde1,#3a2f35);--panel:light-dark(#faf6f7,#1d171b);--c0:light-dark(#f6d9df,#4a2230);--c1:light-dark(#7a1f3d,#f08aa8);--fa:light-dark(#c2410c,#fb7a3c);--fc:light-dark(#f6b26b,#a8571f);--fd:light-dark(#8fa8c8,#5b7699);--fe:light-dark(#d9d2d5,#4a4246)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;max-width:22ch}
-.lead{color:var(--mute);margin:0 0 24px;max-width:68ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 28px;margin:0 0 24px;max-width:720px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;max-width:24ch}
+.lead{color:var(--mute);margin:0 0 24px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 28px;margin:0 0 24px;max-width:820px}
 .kpi b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .kpi span{color:var(--mute);font-size:14px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 16px;gap:2px}
+.tabs button{font:600 15px Manrope,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:2px solid var(--fa);outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .fig{position:relative;min-height:560px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -34,74 +38,105 @@ svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink)
 .row .n{width:9.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .bar{height:12px;border-radius:2px}
 .row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.sep{font-size:13px;color:var(--mute);margin:12px 6px 4px;font-weight:600}
-.legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:12px}
+.sep{font-size:13px;color:var(--mute);margin:12px 6px 4px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:12px}
 .ramp{flex:0 0 140px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--c0),var(--c1))}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px 28px;margin-top:28px;font-size:15px}
+.facts h3{font-size:16px;margin:0 0 4px;font-weight:800}
+.facts p{margin:0;color:var(--mute)}
 .note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:28px}
 .note a{color:inherit}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:480px}}
-@media(max-width:600px){.fig{min-height:420px}.row .n{width:8em}}
+@media(max-width:600px){.fig{min-height:420px}.row .n{width:8em}.tabs button{padding:9px 14px}}
 </style>
 
 <section class="band"><div class="wrap">
-  <h1>Rund 23.100 Haushalte, fast drei Viertel davon in der Kernstadt</h1>
-  <p class="lead">Geschätzte Haushalte je Statistikbezirk, aufgeteilt nach den Einwohnern mit Hauptwohnsitz am 31.12.2024. Die Karte zeigt die Bezirke an ihrer ungefähren Lage, nicht mit echten Grenzen.</p>
-  <div class="kpis">
-    <div class="kpi"><b>≈ 23.100</b><span>Haushalte gesamt</span></div>
-    <div class="kpi"><b>≈ 16.800</b><span>Kernstadt, 10 Bezirke</span></div>
-    <div class="kpi"><b>≈ 6.300</b><span>8 Ortsteile</span></div>
-    <div class="kpi"><b>2,1</b><span>Personen je Haushalt</span></div>
+  <h1 id="h1">Rund 23.100 Haushalte, fast drei Viertel davon in der Kernstadt</h1>
+  <p class="lead" id="lead"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" role="group" aria-label="Ansicht">
+    <button id="t-hh" aria-pressed="true">Haushalte</button>
+    <button id="t-fw" aria-pressed="false">Fernwärme</button>
   </div>
   <div class="grid">
     <div>
       <div class="fig" id="fig" aria-label="Schematische Karte der Landauer Bezirke"></div>
-      <div class="legend"><span>weniger</span><div class="ramp"></div><span>mehr Haushalte</span><span style="margin-left:auto">Kreisfläche ∝ Haushalte</span></div>
+      <div class="legend" id="legend"></div>
     </div>
     <div class="list" id="list"></div>
   </div>
-  <p class="note">So gerechnet: Zensus 2011 ergab 20.716 Haushalte bei 43.361 Einwohnern (≈ 2,09 Personen je Haushalt). Auf 48.280 Einwohner hochgerechnet sind das ≈ 23.100 Haushalte, verteilt nach dem Einwohneranteil jedes Bezirks. Überall gilt dieselbe Haushaltsgröße; in Mitte (viele Studierende und Singles) dürften es eher mehr, in familienreichen Ortsteilen etwas weniger sein. Quellen: <a href="https://maps.landau.de/statistik/dokumente/Statistik_Bevoelkerung_2024-25.pdf">Landauer Statistik Bevölkerung 2024/25</a>, <a href="https://www.statistik.rlp.de/fileadmin/dokumente/zensus/downloads/bev/pdf/073130000000_Landau_in_der_Pfalz_Stadt_Bev.pdf">Zensus 2011, Statistisches Landesamt RLP</a>.</p>
+  <div class="facts">
+    <div><h3>Zuerst die Innenstadt</h3><p>Ausgehend vom Gewerbegebiet D12 am Messegelände wird das Netz bis 2030 in die Innenstadt geführt; die bestehenden Netze in der Südstadt, im Quartier Vauban und im Wohnpark Am Ebenberg wachsen mit. Leitungen liegen derzeit unter anderem in Reiterstraße, Moltkestraße, Wolfsweg, Marienring und Mozartstraße.</p></div>
+    <div><h3>Bis 2045 fast die ganze Kernstadt</h3><p>Danach folgen schrittweise Gebiete mit hoher, später mit geringerer Wärmedichte. Laut Wärmeplan ist der Ausbau bis 2045 nur in der Kernstadt, Queichheim und Mörlheim vorgesehen.</p></div>
+    <div><h3>Stadtdörfer vorerst dezentral</h3><p>Die übrigen Ortsteile heizen zunächst selbst, etwa mit Wärmepumpen. In Dammheim und Nußdorf wird geprüft, ob die alten Erdölfelder eine örtliche Insellösung tragen; Fernwärme dort kommt frühestens nach 2045 in Betracht.</p></div>
+  </div>
+  <p class="note">So gerechnet: Zensus 2011 ergab 20.716 Haushalte bei 43.361 Einwohnern (≈ 2,09 Personen je Haushalt). Auf 48.280 Einwohner hochgerechnet sind das ≈ 23.100 Haushalte, verteilt nach dem Einwohneranteil jedes Bezirks (Stand 31.12.2024). Die Fernwärme-Zuordnung ist je Bezirk vereinfacht: Auch in Bezirken mit Netz wird nicht jede Straße gleichzeitig angeschlossen; welche Straßen wann folgen, zeigt die Ausbaukarte der Stadt im GeoPortal. Quellen: <a href="https://maps.landau.de/statistik/dokumente/Statistik_Bevoelkerung_2024-25.pdf">Landauer Statistik Bevölkerung 2024/25</a>, <a href="https://www.statistik.rlp.de/fileadmin/dokumente/zensus/downloads/bev/pdf/073130000000_Landau_in_der_Pfalz_Stadt_Bev.pdf">Zensus 2011</a>, <a href="https://static.werdenktwas.de/domain/217/fs/KWP_Zielszenario_Beschreibung.pdf">Kommunale Wärmeplanung Landau, Zielszenario</a>, <a href="https://www.wochenblatt-reporter.de/landau/c-lokales/fernwaerme-in-landau-neue-online-karte-zeigt-ausbauplaene-fuer-vier-jahre_a834713">Wochenblatt: Online-Karte zum Fernwärmeausbau</a>.</p>
 </div></section>
 
 <script>
 {
-// x = Ost, y = Nord (ungefähre Lage in km relativ zu Mitte); a = Richtung der Beschriftung
+// x = Ost, y = Nord (ungefähre Lage in km relativ zu Mitte); a = Richtung der Beschriftung; f = Fernwärme-Stufe
 const D=[
- {n:'Mitte',e:9527,h:4490,x:0,y:0,k:1,a:'r'},
- {n:'Horst',e:5581,h:2630,x:-0.35,y:1.6,k:1,a:'l'},
- {n:'West',e:4186,h:1970,x:-1.05,y:0.15,k:1,a:'l'},
- {n:'Südstadt',e:3286,h:1550,x:1.0,y:-0.45,k:1,a:'r'},
- {n:'Süd',e:3252,h:1530,x:0.15,y:-1.0,k:1,a:'r'},
- {n:'Nordost',e:2755,h:1300,x:0.95,y:0.85,k:1,a:'r'},
- {n:'Wollmesheimer Höhe',e:2585,h:1220,x:-0.75,y:-1.35,k:1,a:'l'},
- {n:'Wohnpark Am Ebenberg',e:2107,h:990,x:0.45,y:-1.95,k:1,a:'r'},
- {n:'Nord',e:1293,h:610,x:0.25,y:0.95,k:1,a:'t'},
- {n:'Südwest',e:1099,h:520,x:-1.45,y:-0.7,k:1,a:'l'},
- {n:'Queichheim',e:3564,h:1680,x:2.2,y:0.1,k:0,a:'b'},
- {n:'Godramstein',e:2639,h:1240,x:-3.0,y:1.0,k:0,a:'b'},
- {n:'Nußdorf',e:1534,h:720,x:-0.6,y:3.4,k:0,a:'r'},
- {n:'Arzheim',e:1430,h:670,x:-3.1,y:-1.2,k:0,a:'b'},
- {n:'Dammheim',e:1137,h:540,x:1.7,y:2.6,k:0,a:'r'},
- {n:'Mörzheim',e:1122,h:530,x:-1.3,y:-3.7,k:0,a:'r'},
- {n:'Mörlheim',e:1094,h:520,x:2.6,y:-1.5,k:0,a:'b'},
- {n:'Wollmesheim',e:796,h:380,x:-2.4,y:-2.6,k:0,a:'b'}
+ {n:'Mitte',h:4490,x:0,y:0,k:1,a:'r',f:'a'},
+ {n:'Horst',h:2630,x:-0.35,y:1.6,k:1,a:'l',f:'c'},
+ {n:'West',h:1970,x:-1.05,y:0.15,k:1,a:'l',f:'c'},
+ {n:'Südstadt',h:1550,x:1.0,y:-0.45,k:1,a:'r',f:'a'},
+ {n:'Süd',h:1530,x:0.15,y:-1.0,k:1,a:'r',f:'c'},
+ {n:'Nordost',h:1300,x:0.95,y:0.85,k:1,a:'r',f:'c'},
+ {n:'Wollmesheimer Höhe',h:1220,x:-0.75,y:-1.35,k:1,a:'l',f:'c'},
+ {n:'Wohnpark Am Ebenberg',h:990,x:0.45,y:-1.95,k:1,a:'r',f:'a'},
+ {n:'Nord',h:610,x:0.25,y:0.95,k:1,a:'t',f:'c'},
+ {n:'Südwest',h:520,x:-1.45,y:-0.7,k:1,a:'l',f:'c'},
+ {n:'Queichheim',h:1680,x:2.2,y:0.1,k:0,a:'b',f:'c'},
+ {n:'Godramstein',h:1240,x:-3.0,y:1.0,k:0,a:'b',f:'e'},
+ {n:'Nußdorf',h:720,x:-0.6,y:3.4,k:0,a:'r',f:'d'},
+ {n:'Arzheim',h:670,x:-3.1,y:-1.2,k:0,a:'b',f:'e'},
+ {n:'Dammheim',h:540,x:1.7,y:2.6,k:0,a:'r',f:'d'},
+ {n:'Mörzheim',h:530,x:-1.3,y:-3.7,k:0,a:'r',f:'e'},
+ {n:'Mörlheim',h:520,x:2.6,y:-1.5,k:0,a:'b',f:'c'},
+ {n:'Wollmesheim',h:380,x:-2.4,y:-2.6,k:0,a:'b',f:'e'}
 ];
+const F={a:{t:'Netz vorhanden, Ausbau zuerst',c:'var(--fa)'},c:{t:'Fernwärme bis 2045 geplant',c:'var(--fc)'},d:{t:'Insellösung wird geprüft',c:'var(--fd)'},e:{t:'vorerst dezentral',c:'var(--fe)'}};
 const fmt=v=>v.toLocaleString('de-DE');
+const sum=a=>a.reduce((s,d)=>s+d.h,0);
 const max=Math.max(...D.map(d=>d.h)),min=Math.min(...D.map(d=>d.h));
-const col=h=>`color-mix(in oklab, var(--c1) ${Math.round(12+88*(h-min)/(max-min))}%, var(--c0))`;
+const ramp=h=>`color-mix(in oklab, var(--c1) ${Math.round(12+88*(h-min)/(max-min))}%, var(--c0))`;
 const fig=document.getElementById('fig'),list=document.getElementById('list');
-let sel=null;
-const rowHtml=d=>`<div class="row" data-n="${d.n}"><span class="n">${d.n}</span><span class="bar" style="width:${(d.h/max*100).toFixed(1)}%;background:${col(d.h)}"></span><span class="v">${fmt(d.h)}</span></div>`;
-const sorted=k=>D.filter(d=>d.k===k).sort((a,b)=>b.h-a.h);
-list.innerHTML='<h2>Haushalte je Bezirk (geschätzt)</h2><div class="sep">Kernstadt</div>'+sorted(1).map(rowHtml).join('')+'<div class="sep">Ortsteile</div>'+sorted(0).map(rowHtml).join('');
-function highlight(n){
-  sel=(sel===n)?null:n;
+let sel=null,mode='hh';
+try{if(location.hash==='#fernwaerme')mode='fw'}catch(e){}
+const col=d=>mode==='hh'?ramp(d.h):F[d.f].c;
+const rowHtml=d=>`<div class="row${sel===d.n?' on':''}" data-n="${d.n}"><span class="n">${d.n}</span><span class="bar" style="width:${(d.h/max*100).toFixed(1)}%;background:${col(d)}"></span><span class="v">${fmt(d.h)}</span></div>`;
+const by=fn=>D.filter(fn).sort((a,b)=>b.h-a.h);
+const grp=(t,arr)=>`<div class="sep"><span>${t}</span><span>${fmt(sum(arr))}</span></div>`+arr.map(rowHtml).join('');
+const fwNet=sum(D.filter(d=>d.f==='a'||d.f==='c'));
+function render(){
+  document.getElementById('t-hh').setAttribute('aria-pressed',mode==='hh');
+  document.getElementById('t-fw').setAttribute('aria-pressed',mode==='fw');
+  const h1=document.getElementById('h1'),lead=document.getElementById('lead'),k=document.getElementById('kpis'),lg=document.getElementById('legend');
+  if(mode==='hh'){
+    h1.textContent='Rund 23.100 Haushalte, fast drei Viertel davon in der Kernstadt';
+    lead.textContent='Geschätzte Haushalte je Statistikbezirk, aufgeteilt nach den Einwohnern mit Hauptwohnsitz. Die Karte zeigt die Bezirke an ihrer ungefähren Lage, nicht mit echten Grenzen.';
+    k.innerHTML=`<div class="kpi"><b>≈ 23.100</b><span>Haushalte gesamt</span></div><div class="kpi"><b>≈ 16.800</b><span>Kernstadt, 10 Bezirke</span></div><div class="kpi"><b>≈ 6.300</b><span>8 Ortsteile</span></div><div class="kpi"><b>2,1</b><span>Personen je Haushalt</span></div>`;
+    lg.innerHTML='<span>weniger</span><div class="ramp"></div><span>mehr Haushalte</span><span style="margin-left:auto">Kreisfläche ∝ Haushalte</span>';
+    list.innerHTML='<h2>Haushalte je Bezirk (geschätzt)</h2>'+grp('Kernstadt',by(d=>d.k))+grp('Ortsteile',by(d=>!d.k));
+  }else{
+    h1.textContent=`Fernwärme ist für etwa ${fmt(Math.round(fwNet/100)*100)} Haushalte bis 2045 vorgesehen`;
+    lead.textContent='Stand der kommunalen Wärmeplanung je Bezirk: zuerst Innenstadt und bestehende Netze, dann bis 2045 die übrige Kernstadt mit Queichheim und Mörlheim. Die Stadtdörfer heizen vorerst dezentral.';
+    k.innerHTML=['a','c','d','e'].map(f=>`<div class="kpi"><b>≈ ${fmt(Math.round(sum(D.filter(d=>d.f===f))/10)*10)}</b><span><i class="sw" style="background:${F[f].c}"></i>${F[f].t}</span></div>`).join('');
+    lg.innerHTML=Object.values(F).map(v=>`<span><i class="sw" style="background:${v.c}"></i>${v.t}</span>`).join('')+'<span style="margin-left:auto">Kreisfläche ∝ Haushalte</span>';
+    list.innerHTML='<h2>Haushalte nach Fernwärme-Stand</h2>'+['a','c','d','e'].map(f=>grp(F[f].t,by(d=>d.f===f))).join('');
+  }
   fig.classList.toggle('dim',!!sel);
-  fig.querySelectorAll('.dot').forEach(g=>g.classList.toggle('on',g.dataset.n===sel));
-  list.querySelectorAll('.row').forEach(r=>r.classList.toggle('on',r.dataset.n===sel));
+  draw();
 }
+function highlight(n){sel=(sel===n)?null:n;render()}
 list.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)highlight(r.dataset.n)});
+document.getElementById('t-hh').onclick=()=>{mode='hh';try{history.replaceState(null,'','#haushalte')}catch(e){}render()};
+document.getElementById('t-fw').onclick=()=>{mode='fw';try{history.replaceState(null,'','#fernwaerme')}catch(e){}render()};
 function draw(){
   const W=fig.clientWidth,H=fig.clientHeight,narrow=W<520;
+  if(!W||!H)return;
   const pad={l:narrow?20:40,r:narrow?20:40,t:30,b:30};
   const x0=-3.4,x1=2.9,y0=-4.0,y1=3.7;
   const u=Math.min((W-pad.l-pad.r)/(x1-x0),(H-pad.t-pad.b)/(y1-y0));
@@ -112,19 +147,19 @@ function draw(){
     const name=narrow&&d.n==='Wohnpark Am Ebenberg'?'Ebenberg':narrow&&d.n==='Wollmesheimer Höhe'?'Wollm. Höhe':d.n;
     const p={r:[cx+r+g,cy,'start'],l:[cx-r-g,cy,'end'],t:[cx,cy-r-g-fs*1.1,'middle'],b:[cx,cy+r+g+fs*0.4,'middle']}[d.a];
     return `<text x="${p[0]}" y="${p[1]}" text-anchor="${p[2]}" font-size="${fs}" font-weight="600">${name}</text><text x="${p[0]}" y="${p[1]+fs+1}" text-anchor="${p[2]}" font-size="13" fill="var(--mute)">${fmt(d.h)}</text>`;};
-  // Kernstadt-Umriss
   const K=D.filter(d=>d.k),kx=X(-0.25),ky=Y(-0.15);
   const kr=Math.max(...K.map(d=>Math.hypot(X(d.x)-kx,Y(d.y)-ky)+R(d.h)))+10;
   fig.querySelector('svg')?.remove();
   fig.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}">
    <circle cx="${kx}" cy="${ky}" r="${kr}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
    <text x="${kx}" y="${ky-kr-8}" text-anchor="middle" font-size="13" fill="var(--mute)">Kernstadt</text>
-   <g font-size="13"><text x="${W-14}" y="${H-12}" text-anchor="end" fill="var(--mute)">N ↑ · Lage schematisch</text></g>
-   ${D.map(d=>`<g class="dot${sel===d.n?' on':''}" data-n="${d.n}"><circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${R(d.h)}" fill="${col(d.h)}" stroke="var(--panel)" stroke-width="1.5"/></g>`).join('')}
+   <text x="${W-14}" y="${H-12}" text-anchor="end" font-size="13" fill="var(--mute)">N ↑ · Lage schematisch</text>
+   ${D.map(d=>`<g class="dot${sel===d.n?' on':''}" data-n="${d.n}"><circle cx="${X(d.x)}" cy="${Y(d.y)}" r="${R(d.h)}" fill="${col(d)}" stroke="var(--panel)" stroke-width="1.5"/></g>`).join('')}
    ${D.map(lab).join('')}
   </svg>`);
   fig.querySelectorAll('.dot').forEach(g=>g.addEventListener('click',()=>highlight(g.dataset.n)));
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
+render();
 }
 </script>
